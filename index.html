@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galeri Interaktif HDS</title>
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+    padding: 30px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #0078ff;
+    margin-bottom: 20px;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover {
+    transform: scale(1.05);
+  }
+
+  .gallery-item img,
+  .gallery-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Efek zoom fullscreen */
+  .lightbox {
+    display: none;
+    position: fixed;
+    z-index: 99;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox img, .lightbox video {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+  }
+
+  .close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+<h1>Galeri Foto & Video HDS</h1>
+
+<div class="gallery">
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/VsZZv8TT/0bf4c1dc-27bd-4f91-8efd-cbbead4e2b20.jpg" alt="Kegiatan Sosial">
+    <div class="caption">Kegiatan Sosial</div>
+  </div>
+
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <video src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" muted></video>
+    <div class="caption">Video Kegiatan</div>
+  </div>
+
+  <div class="gallery-item" onclick="openLightbox(this)">
+    <img src="https://i.postimg.cc/8PctW0WZ/Screenshot-2.png" alt="Struktur Organisasi">
+    <div class="caption">Struktur Organisasi</div>
+  </div>
+</div>
+
+<!-- Lightbox (zoom fullscreen) -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="close">&times;</span>
+  <img id="lightbox-img">
+  <video id="lightbox-video" controls></video>
+</div>
+
+<script>
+function openLightbox(el) {
+  const img = el.querySelector('img');
+  const video = el.querySelector('video');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxVideo = document.getElementById('lightbox-video');
+
+  lightbox.style.display = 'flex';
+
+  if (img) {
+    lightboxImg.src = img.src;
+    lightboxImg.style.display = 'block';
+    lightboxVideo.style.display = 'none';
+  } else if (video) {
+    lightboxVideo.src = video.src;
+    lightboxVideo.style.display = 'block';
+    lightboxImg.style.display = 'none';
+  }
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+  document.getElementById('lightbox-video').pause();
+}
+</script>
+
+</body>
+</html>
